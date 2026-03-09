@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Q3 2nd Graded Exercise">
+    <meta name="keywords" content="HTML Forms">
+    <meta name="author" content="AL Mendoza">
+    <title>Sample Form</title>
+    <!-- updated external css link to show how to share it between repository -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="../../assets/pshslogo.png" sizes="32x32" type="image/png">
+    <link rel="stylesheet" href="q14g.css">
+  </head>
+
+  <body>
+     <header>
+        <div>
+            <h1>
+                Graded Exercise 1    
+            </h1>
+            <h3>by CATRIZ, Evan Anthony A. </h3>
+        </div>
+        <nav class="navbar">
+            <a href="../../index.html"> Home! </a>
+        </nav>
+    </header>
+      <div class="container">
+        <section>
+          <h2 id="title">Add a Movie</h2><br>
+          <form onsubmit="return confirmSubmit();" onreset="return confirmReset();">
+
+            <div class="mtitle">
+              <label><b>Title:</b><br>
+                <input type="text" name="title" id="title" required/>
+              </label><br>
+            </div>
+
+            <div class="myear">
+              <label><b>Year</b><br>
+                <input type="text" name="year" id="year"/>
+              </label><br>
+            </div>
+
+            <div class="mgenre">
+              <label><b>Genre:</b><br>
+                <select name="gnre" id ="gnre" required>
+                  <option value="">Select Genre</option>
+                  <option value="act">Action</option>
+                  <option value="hor">Horror</option>
+                  <option value="rom">Romance</option>
+                  <option value="com">Comedy</option>
+                </select>
+              </label><br>
+            </div>
+
+            
+            <div class=”rating”>
+              <b>Rating:</b>
+                <div class="stars">
+                  <input type="radio" id="star5" name="rating" value="5">
+                  <label for="star5">★</label>
+
+                  <input type="radio" id="star4" name="rating" value="4">
+                  <label for="star4">★</label>
+
+                  <input type="radio" id="star3" name="rating" value="3">
+                  <label for="star3">★</label>
+
+                  <input type="radio" id="star2" name="rating" value="2">
+                  <label for="star2">★</label>
+
+                  <input type="radio" id="star1" name="rating" value="1">
+                  <label for="star1">★</label>
+                </div>
+            </div><br><br>
+
+              <button type="submit"> Add Movie </button>
+            </fieldset> 
+          </form>
+        </section>
+      </div>
