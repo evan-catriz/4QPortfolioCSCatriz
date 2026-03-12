@@ -28,23 +28,23 @@
       <div class="container">
         <section>
           <h2 id="title">Add a Movie</h2><br>
-          <form onsubmit="return confirmSubmit();" onreset="return confirmReset();">
+          <form id="movieForm">
 
-            <div class="mtitle">
+            <div class="mTitle">
               <label><b>Title:</b><br>
-                <input type="text" name="title" id="title" required/>
+                <input type="text" name="mtitle" id="mtitle"/>
               </label><br>
             </div>
 
-            <div class="myear">
+            <div class="mYear">
               <label><b>Year</b><br>
-                <input type="text" name="year" id="year"/>
+                <input type="text" name="myear" id="myear"/>
               </label><br>
             </div>
 
-            <div class="mgenre">
+            <div class="mGenre">
               <label><b>Genre:</b><br>
-                <select name="gnre" id ="gnre" required>
+                <select name="mGenre" id ="mGenre" required>
                   <option value="">Select Genre</option>
                   <option value="act">Action</option>
                   <option value="hor">Horror</option>
@@ -55,7 +55,7 @@
             </div>
 
             
-            <div class=”rating”>
+            <div class="rating">
               <b>Rating:</b>
                 <div class="stars">
                   <input type="radio" id="star5" name="rating" value="5">
@@ -80,3 +80,58 @@
           </form>
         </section>
       </div>
+
+      <div class="container2">
+        <h2>Saved Movies</h2>
+        <p id="mList"></p>
+      </div>
+
+
+
+
+    <script>
+    document.getElementById("movieForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const rating = document.querySelector('input[name="rating"]:checked');
+
+      const formData = {
+        title: document.getElementById("mtitle").value,
+        year: document.getElementById("myear").value,
+        genre: document.getElementById("mGenre").value,
+        rating: rating ? rating.value : null
+      };
+
+      let movies = JSON.parse(localStorage.getItem("movieData"));
+      
+      //if empty, make array
+      if(!movies){
+        movies = [];
+      }
+
+      //if object is not array, put object in array
+      if(!Array.isArray(movies)){
+        movies = [movies];
+      }
+
+      //push new submissions into array
+      movies.push(formData);
+
+      let output = "";
+
+      for(let key in movies){
+        output +=
+          movies[key].title + " (" +
+          movies[key].year + ") " +
+          movies[key].genre + " " +
+          movies[key].rating + "\n";
+      }
+
+      document.getElementById("mList").textContent = output;
+
+      localStorage.setItem("movieData", JSON.stringify(movies));
+
+      console.log(movies);
+    });
+    </script>
+    </body>
