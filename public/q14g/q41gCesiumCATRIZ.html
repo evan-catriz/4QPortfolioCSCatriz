@@ -46,10 +46,10 @@
               <label><b>Genre:</b><br>
                 <select name="mGenre" id ="mGenre" required>
                   <option value="">Select Genre</option>
-                  <option value="act">Action</option>
-                  <option value="hor">Horror</option>
-                  <option value="rom">Romance</option>
-                  <option value="com">Comedy</option>
+                  <option value="Action">Action</option>
+                  <option value="Horror">Horror</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Comedy">Comedy</option>
                 </select>
               </label><br>
             </div>
@@ -93,6 +93,7 @@
     document.getElementById("movieForm").addEventListener("submit", function(e) {
       e.preventDefault();
 
+      //get value
       const rating = document.querySelector('input[name="rating"]:checked');
 
       const formData = {
@@ -101,6 +102,11 @@
         genre: document.getElementById("mGenre").value,
         rating: rating ? rating.value : null
       };
+
+      //check for empty objects
+      if (!formData.title || !formData.year || !formData.genre) {
+        return;
+      }
 
       let movies = JSON.parse(localStorage.getItem("movieData"));
       
@@ -120,14 +126,29 @@
       let output = "";
 
       for(let key in movies){
+        let stars = "";
+        let rating = movies[key].rating;
+
+        //create star result
+        for(let i = 1; i<=5; i++){
+          if(i<=rating){
+            stars += "<span style='color:gold;'>★</span>";
+            } 
+            else {
+              stars += "<span style='color:gray;'>★</span>";
+            }
+          }
+        
+
         output +=
           movies[key].title + " (" +
-          movies[key].year + ") " +
-          movies[key].genre + " " +
-          movies[key].rating + "\n";
+          movies[key].year + ") - " +
+          movies[key].genre + ", " +
+          stars + "<br>";
+          
       }
 
-      document.getElementById("mList").textContent = output;
+      document.getElementById("mList").innerHTML = output;
 
       localStorage.setItem("movieData", JSON.stringify(movies));
 
