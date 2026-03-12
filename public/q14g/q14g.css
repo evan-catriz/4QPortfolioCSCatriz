@@ -5,6 +5,12 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+h1, h3, .navbar {
+    justify-content: center;
+    float: center;
+    text-align: center;
+}
+
 body{
         display: flex;
         align-items: center;
@@ -13,20 +19,21 @@ body{
         background-color: #fbf7f5;
         margin-top: 1.5rem;
         margin-bottom: 1.5rem;
-    
+
 }
 
 .container, .container2{
     background-color: #ffffff;
-    box-shadow: 3px 3px 5px rgba(0,0,0,40%);    
+    box-shadow: 3px 3px 5px rgba(0,0,0,40%);
     border-radius: 10px;
     padding: 2rem;
     padding-left: 1.5rem;
     padding-right: 3rem;
-    margin-top: 5rem;
+    margin-top: 2rem;
     min-width: 25rem;
     font-size: 1rem;
     font-family: Helvetica, sans-serif;
+    float: center;
 }
 
 .container2{
@@ -42,7 +49,12 @@ body{
     margin-bottom:2rem;
 }
 
-/* rating css */
+.button{
+    margin-top: 8rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
 .stars {
   display: flex;
   flex-direction: row-reverse;
@@ -73,10 +85,35 @@ body{
     text-align: left;
 }
 
-/* end rating css */
-
 input[type="text"]{
     padding-left: 5px;
     padding-top: 2px;
     padding-bottom: 2px;
+    border-radius: 3px;
+    width: 105%;
+}
+
+select {
+    padding-left: 5px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-radius: 3px;
+    width: 105%;
+}
+
+#formSubmit {
+    border-radius: 10px;
+    padding: 8px;
+    width: 105%;
+    font-size: 0.875rem;
+    transition: transform 0.3s ease;
+    box-shadow: 2px 2px 3px rgba(0,0,0,40%);
+}
+
+#formSubmit:hover{
+    transform: scale(1.05);
+}
+
+#mList{
+    line-height: 40px;
 }

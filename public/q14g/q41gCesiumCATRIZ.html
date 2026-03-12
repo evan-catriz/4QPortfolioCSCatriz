@@ -74,8 +74,9 @@
                   <label for="star1">★</label>
                 </div>
             </div><br><br>
-
-              <button type="submit"> Add Movie </button>
+            <div class="button">
+              <button id="formSubmit" type="submit"> Add Movie </button>
+            </div>
             </fieldset> 
           </form>
         </section>
@@ -93,7 +94,7 @@
     document.getElementById("movieForm").addEventListener("submit", function(e) {
       e.preventDefault();
 
-      //get value
+      //get value of rating
       const rating = document.querySelector('input[name="rating"]:checked');
 
       const formData = {
@@ -107,9 +108,10 @@
       if (!formData.title || !formData.year || !formData.genre) {
         return;
       }
-
-      let movies = JSON.parse(localStorage.getItem("movieData"));
       
+      //get movies input array
+      let movies = JSON.parse(localStorage.getItem("movieData"));
+
       //if empty, make array
       if(!movies){
         movies = [];
@@ -123,36 +125,61 @@
       //push new submissions into array
       movies.push(formData);
 
-      let output = "";
-
-      for(let key in movies){
-        let stars = "";
-        let rating = movies[key].rating;
-
-        //create star result
-        for(let i = 1; i<=5; i++){
-          if(i<=rating){
-            stars += "<span style='color:gold;'>★</span>";
-            } 
-            else {
-              stars += "<span style='color:gray;'>★</span>";
-            }
-          }
-        
-
-        output +=
-          movies[key].title + " (" +
-          movies[key].year + ") - " +
-          movies[key].genre + ", " +
-          stars + "<br>";
-          
-      }
-
-      document.getElementById("mList").innerHTML = output;
-
       localStorage.setItem("movieData", JSON.stringify(movies));
 
-      console.log(movies);
+      //display after
+      displayMovies();
     });
+
+    //delete movie function
+      function deleteMovie(index){
+        if(confirm("Are you sure you want to delete this movie?")){
+          let movies = JSON.parse(localStorage.getItem("movieData")) || [];
+          
+          movies.splice(index, 1); //remove selected movie
+
+          //no need for removeItem as setItem overrides it anyway
+          localStorage.setItem("movieData", JSON.stringify(movies));
+
+          displayMovies();
+        }
+      }
+
+    //display list function
+      function displayMovies(){
+        
+        //get array from localStorage
+        let movies = JSON.parse(localStorage.getItem("movieData")) || [];
+        let output = "";
+
+        //for each index in array (used array as objects have each index in the array which can be used to splice):
+        for(let i = 0; i < movies.length; i++){
+          let stars = "";
+          let rating = movies[i].rating;
+
+          //create star result
+          for(let j = 1; j<=5; j++){
+            if(j<=rating){
+              stars += "<span style='color:gold;'>★</span>";
+              } 
+              else {
+                stars += "<span style='color:gray;'>★</span>";
+              }
+            }
+          
+          //i = array index, movie
+          output +=
+            movies[i].title + " (" +
+            movies[i].year + ") - " +
+            movies[i].genre + ", " +
+            stars + "<br>" +
+            ' <button onclick="deleteMovie(' + i + ')">Delete</button><br>';
+            
+        }
+
+        document.getElementById("mList").innerHTML = output;
+      }
+
+      displayMovies();
     </script>
-    </body>
+  </body>
