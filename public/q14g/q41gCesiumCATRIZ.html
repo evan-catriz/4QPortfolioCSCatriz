@@ -122,8 +122,26 @@
         movies = [movies];
       }
 
-      //push new submissions into array
-      movies.push(formData);
+      //checks for existing movies
+      let existingIndex = movies.findIndex(movie =>
+        movie.title === formData.title &&
+        movie.year === formData.year &&
+        movie.genre === formData.genre
+      );
+
+      if (existingIndex !== -1) {
+        // movie exists to average the ratings
+        let oldRating = parseInt(movies[existingIndex].rating) || 0;
+        let newRating = parseInt(formData.rating) || 0;
+
+        let avgRating = Math.ceil((oldRating + newRating) / 2);
+
+        movies[existingIndex].rating = avgRating;
+
+      } else {
+        // movie does not exist, add normally
+        movies.push(formData);
+      }
 
       localStorage.setItem("movieData", JSON.stringify(movies));
 
