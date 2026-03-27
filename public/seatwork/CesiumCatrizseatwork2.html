@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="author" content="CATRIZ, Evan Anthony a." />
+  <meta name="revised" content="27/06/2026" />
+  <style>
+    /*Those with -- before are challenge questions*/
+    body { font-family: Arial, sans-serif; }
+    .header, .footer {
+      background: lightblue;
+      padding: 10px;
+    }
+    .footer {
+       opacity: 0.5;
+       position: fixed; bottom: 0; width: 100%;
+       /*2. Fixed positioning does not move when you scroll; it just stays in place. It is different from relative as the reference point is fixed to the user's viewport instead of relative to its normal position.*/
+    }
+    .sidebar {
+      background: lightgreen;
+      width: 150px;
+      height: 200px;
+      position: relative; top: 20px; left: 20px;
+      /*1. Relative positioning allows for offset positioning such as left, top, right, bottom, instead of only offsetting by margin and padding.*/
+    }
+    .content {
+      background: lightyellow;
+      width: 300px;
+      height: 200px;
+      position: absolute; top: 66px; left: 200px; /*--2 content stays along the viewport, does not move when scrolled.*/
+      /*3. Absolute positioning breaks the element from the normal flow of the document, allowing it to overlap on other elements. It is different from fixed as it moves when you scroll, unlike fixed which stays in place according to viewport.*/
+    }    
+    .notice {
+        position: absolute;
+        top: 60px; /*--1 change to 0px*/
+        left: 400px; /*--1 change to 0px*/
+        background: orange;
+        padding: 10px;
+        z-index: 1;/*--3 higher z-index overlaps the element with the lower z-index.*/
+    /*4. The "Notice!" appears on top of the content due to it's z-value being higher than the content element, which allows it to overlap (along the z-axis). If we switch the z-index, the content will be able to overlap the "Notice!"*/
+    }
+  </style>
+</head>
+<body>
+  <div class="header">Header</div>
+  <div class="sidebar">Sidebar</div>
+  <div class="content">Main Content</div>
+  <div class="footer">Footer</div>
+  <div class="notice">Notice!</div>
+</body>
+<script>
+    /* REFLECTION QUESTIONS:
+
+        1. Could you summarize the differences between the CSS position values (static, relative, absolute, fixed)?
+            Static: The default positioning of elements. Appears in normal flow of the document.
+            Relative: Relative to its normal position. Can use offset properties such as left, right, top, and bottom.
+            Absolute: Breaks element from normal flow of document, allowing it to overlap other elements.
+            Fixed: Relative to user's viewport and stays in place while scrolling.
+
+        2. How does absolute positioning depend on its parent element?
+            The reference point of absolute positioning coordinates is not the page by default;
+            it depends on the nearest ancestor element that has a position property set to relative, absolute, fixed, or sticky.
+
+        3. How do you differentiate sticky from fixed (you can research on sticky)?
+            Fixed stays in the same place according to user viewport, whether not scrolling or already scrolled.
+            Sticky acts like relative until it is not anymore in the scroll threshold, then acts like fixed position.
+        
+        4. If you were designing a webpage for a school event, how might you use positioning to highlight important information? Please give concrete examples.
+            Static: For websites where the main content should flow naturally, such as a blog or a news website.
+            Relative: For when we want to customize where to place an element while still going with the normal flow of the website.
+            Absolute: For when we want to overlap an element to another elements without breaking the other element's position.
+            Fixed: For easier navigation, such as sidebars, topbars, and possibly advertisements.
+    */
+</script>
+</html>
